@@ -77,7 +77,6 @@ export function Pie() {
         </div>
         <div>
           <p className="pie-titulo">Contacto</p>
-          <a href={`tel:${sitio.telefonoLink}`}>{sitio.telefono}</a>
           <a href={`mailto:${sitio.mail}`}>{sitio.mail}</a>
           <a
             href={linkWhatsApp()}
@@ -327,9 +326,8 @@ export function Contacto({
             </div>
           ))}
           <div className="sede">
-            <b>Teléfono y correo</b>
+            <b>Correo</b>
             <span>
-              <a href={`tel:${sitio.telefonoLink}`}>{sitio.telefono}</a> ·{" "}
               <a href={`mailto:${sitio.mail}`}>{sitio.mail}</a>
             </span>
           </div>

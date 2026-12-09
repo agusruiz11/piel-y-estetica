@@ -13,8 +13,6 @@ export const sitio = {
   doctora: "Dra. Laura Mijelshon",
   url: urlSitio,
   mail: "info@pielyestetica.com",
-  telefono: "(+54 11) 4775 9186",
-  telefonoLink: "+541147759186",
   whatsapp: "5491162628742",
   instagram: "https://www.instagram.com/pielyestetica/",
   facebook: "https://www.facebook.com/pielyestetica",

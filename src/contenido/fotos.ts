@@ -1,5 +1,6 @@
-// Fotos reales del centro para cada tratamiento. Tratamiento sin foto: la página se muestra sin imagen.
-export const fotosTratamiento: Record<string, { src: string; alt: string }> = {
+// Foto de cada tratamiento. Las primeras son reales del centro; las de stock (Unsplash, licencia libre)
+// están al final y se pueden reemplazar por fotos propias. Tratamiento sin foto: la página se muestra sin imagen.
+export const fotosTratamiento: Record<string, { src: string; alt: string; pos?: string }> = {
   "toxina-botulinica": {
     src: "/fotos/marcacion-frente.jpg",
     alt: "La Dra. Mijelshon marca los puntos de aplicación en la frente de una paciente",
@@ -31,5 +32,57 @@ export const fotosTratamiento: Record<string, { src: string; alt: string }> = {
   "peeling-y-microdermoabrasion": {
     src: "/fotos/higiene-facial.jpg",
     alt: "Limpieza del rostro antes de un tratamiento en el centro",
+  },
+  // Stock (Unsplash): reemplazar por fotos del centro cuando las haya
+  skinbooster: {
+    src: "/fotos/serum-gotero.jpg",
+    alt: "Manos sosteniendo un frasco gotero de sérum",
+  },
+  "mesoterapia-facial": {
+    src: "/fotos/serum-y-crema.jpg",
+    alt: "Frascos de sérum y crema sobre una mesa blanca",
+  },
+  biorremodelacion: {
+    src: "/fotos/aplicacion-gotero.jpg",
+    alt: "Manos con guantes aplicando unas gotas de un producto sobre la piel",
+  },
+  "laser-co2": {
+    src: "/fotos/crema-manos.jpg",
+    alt: "Manos aplicando crema para el cuidado de la piel",
+  },
+  fraxface: {
+    src: "/fotos/gel-cuidado.jpg",
+    alt: "Manos sosteniendo un pote de gel para el cuidado de la piel",
+  },
+  criocirugia: {
+    src: "/fotos/gel-frio.jpg",
+    alt: "Pomo de crema sobre una superficie con gotas de agua",
+  },
+  enzimas: {
+    src: "/fotos/crema-rosa.jpg",
+    alt: "Mano con crema sobre un fondo rosa",
+  },
+  "radiofrecuencia-corporal": {
+    src: "/fotos/tratamiento-corporal.jpg",
+    alt: "Tratamiento manual en la espalda de una paciente",
+  },
+  "modelado-corporal": {
+    src: "/fotos/piel-corporal.jpg",
+    alt: "Primer plano de la piel del hombro y la espalda",
+  },
+  rinomodelacion: {
+    src: "/fotos/rostro-tratamiento.jpg",
+    alt: "Paciente recostada mientras una profesional con guantes trabaja sobre su rostro",
+    pos: "45% center",
+  },
+  "plasma-rico-en-plaquetas": {
+    src: "/fotos/equipo-aplicacion.jpg",
+    alt: "Profesional con guantes aplicando un tratamiento en el rostro de una paciente",
+    pos: "60% center",
+  },
+  "mesoterapia-capilar": {
+    src: "/fotos/cabello-lupa.jpg",
+    alt: "Mujer revisando las puntas de su pelo con una lupa",
+    pos: "60% center",
   },
 };

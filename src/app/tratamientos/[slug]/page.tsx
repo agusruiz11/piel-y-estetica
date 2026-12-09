@@ -6,6 +6,8 @@ import { Texto, quedaVacio } from "@/componentes/Texto";
 import Link from "next/link";
 import { detalleDe, problemasDe, tratamientosConPagina, urlProblema } from "@/contenido";
 import { fotosTratamiento } from "@/contenido/fotos";
+import { Resenas } from "@/componentes/Resenas";
+import { resenasDe } from "@/contenido/resenas";
 
 export const dynamicParams = false;
 
@@ -105,7 +107,7 @@ export default async function Pagina({ params }: Props) {
               )}
             </div>
             <figure className="foto-trat">
-              <Image src={foto.src} alt={foto.alt} width={1400} height={1750} sizes="(max-width: 860px) 92vw, 500px" />
+              <Image src={foto.src} alt={foto.alt} width={1400} height={1750} sizes="(max-width: 860px) 92vw, 500px" style={foto.pos ? { objectPosition: foto.pos } : undefined} />
             </figure>
           </div>
         ) : (
@@ -200,6 +202,12 @@ export default async function Pagina({ params }: Props) {
           </div>
         </section>
       )}
+
+      <Resenas
+        items={resenasDe(t.slug)}
+        titulo="Lo que cuentan quienes ya lo hicieron"
+        compacta
+      />
 
       <Faqs faqs={d.faqs} />
       <Contacto origen={t.nombre} tema={t.nombre.toLowerCase()} />

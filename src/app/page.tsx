@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Contacto } from "@/componentes/Bloques";
+import { Resenas } from "@/componentes/Resenas";
+import { resenasHome } from "@/contenido/resenas";
 import {
   linkWhatsApp,
   textoRespuesta,
@@ -274,6 +276,55 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Mujeres adultas */}
+      <section className="h-mujeres">
+        <div className="wrap ancho h-mujeres-grid">
+          <div className="h-mujeres-texto">
+            <p className="script oscuro suelto">Tu piel, en cada etapa</p>
+            <h2>Cuidarte a los 40, a los 50 y después</h2>
+            <p>
+              Muchas de nuestras pacientes se atienden con nosotras hace años.
+              Evaluamos cada caso en consulta y te proponemos solo lo que tu
+              piel necesita, buscando que te veas como vos.
+            </p>
+            <p className="h-link">
+              <Link href="/tratamientos">Ver tratamientos</Link>
+            </p>
+          </div>
+          <div className="h-mujeres-fotos">
+            <figure>
+              <Image
+                src="/fotos/mujer-beige.jpg"
+                alt="Mujer de unos cincuenta años sonriendo, sentada"
+                width={900}
+                height={1350}
+                sizes="(max-width: 900px) 30vw, 230px"
+              />
+            </figure>
+            <figure>
+              <Image
+                src="/fotos/mujer-risa.jpg"
+                alt="Mujer de unos cuarenta y cinco años riéndose"
+                width={900}
+                height={1327}
+                sizes="(max-width: 900px) 30vw, 230px"
+              />
+            </figure>
+            <figure>
+              <Image
+                src="/fotos/mujer-canas.jpg"
+                alt="Mujer de pelo canoso sonriendo al aire libre"
+                width={900}
+                height={1350}
+                sizes="(max-width: 900px) 30vw, 230px"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <Resenas items={resenasHome} />
 
       {/* Dermatología y depilación */}
       <section className="h-areas">

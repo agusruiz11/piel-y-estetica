@@ -162,6 +162,7 @@ export function Hero({
     ancho: number;
     alto: number;
     ancha?: boolean;
+    pos?: string;
   };
 }) {
   const costado =
@@ -174,6 +175,7 @@ export function Hero({
           width={foto.ancho}
           height={foto.alto}
           sizes="(max-width: 860px) 80vw, 420px"
+          style={foto.pos ? { objectPosition: foto.pos } : undefined}
           priority
         />
       </figure>

@@ -86,3 +86,21 @@ export const fotosTratamiento: Record<string, { src: string; alt: string; pos?: 
     pos: "60% center",
   },
 };
+
+// Foto del encabezado de cada página "por problema". Todas de stock (Unsplash, licencia libre),
+// salvo las que reusan fotos de tratamientos. Problema sin foto: el encabezado se muestra sin imagen.
+type FotoHero = { src: string; alt: string; ancho: number; alto: number; ancha?: boolean; pos?: string };
+export const fotosProblema: Record<string, FotoHero> = {
+  arrugas: { src: "/fotos/p-arrugas.jpg", alt: "Primer plano del ojo y la piel de una mujer adulta", ancho: 900, alto: 1600, pos: "50% 30%" },
+  surcos: { src: "/fotos/p-surcos.jpg", alt: "Mujer adulta sonriendo", ancho: 900, alto: 1600, pos: "50% 25%" },
+  "flacidez-facial": { src: "/fotos/p-flacidez.jpg", alt: "Mujer adulta con la mano apoyada en el mentón", ancho: 900, alto: 1600, pos: "50% 30%" },
+  "perdida-volumen": { src: "/fotos/p-volumen.jpg", alt: "Mujer de pelo canoso sonriendo", ancho: 900, alto: 600, ancha: true, pos: "70% 30%" },
+  manchas: { src: "/fotos/p-manchas.jpg", alt: "Primer plano de la piel del rostro con pecas", ancho: 900, alto: 598, ancha: true },
+  "acne-y-cicatrices": { src: "/fotos/p-acne.jpg", alt: "Mujer aplicándose crema en la mejilla", ancho: 900, alto: 1350 },
+  rosacea: { src: "/fotos/p-rosacea.jpg", alt: "Mujer de perfil con la mano cerca del rostro", ancho: 900, alto: 1475 },
+  "recuperacion-capilar": { src: "/fotos/cabello-lupa.jpg", alt: "Mujer revisando las puntas de su pelo con una lupa", ancho: 1000, alto: 667, ancha: true },
+  "adiposidad-localizada": { src: "/fotos/tratamiento-corporal.jpg", alt: "Tratamiento manual en la espalda de una paciente", ancho: 1000, alto: 1500 },
+  celulitis: { src: "/fotos/p-celulitis.jpg", alt: "Mujer aplicándose crema en la pierna", ancho: 900, alto: 584, ancha: true },
+  estrias: { src: "/fotos/crema-rosa.jpg", alt: "Mano con crema sobre un fondo rosa", ancho: 1000, alto: 1500 },
+  "flacidez-corporal": { src: "/fotos/piel-corporal.jpg", alt: "Primer plano de la piel del hombro y la espalda", ancho: 1000, alto: 1500 },
+};

@@ -9,6 +9,7 @@ import {
   tratamientosDe,
   urlTratamiento,
 } from "@/contenido";
+import { fotosProblema } from "@/contenido/fotos";
 
 export const dynamicParams = false;
 
@@ -49,6 +50,7 @@ export default async function Pagina({ params }: Props) {
         linea1={p.tituloLinea1 ?? p.nombre}
         linea2={p.tituloLinea2}
         bajada={p.bajada}
+        foto={fotosProblema[p.slug]}
       >
         <Acciones
           tema={nombre}

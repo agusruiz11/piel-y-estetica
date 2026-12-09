@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+const HASH_TRATAMIENTO = "#por-tratamiento";
 
 const ayudas = {
   problema:
@@ -19,6 +21,26 @@ export function Indice({
 }) {
   const [vista, setVista] = useState<"problema" | "solucion">("problema");
 
+  // La pestaña queda guardada en la URL (#por-tratamiento), así al volver
+  // atrás desde un tratamiento se abre la misma vista de la que saliste.
+  useEffect(() => {
+    const leer = () =>
+      setVista(window.location.hash === HASH_TRATAMIENTO ? "solucion" : "problema");
+    leer();
+    window.addEventListener("hashchange", leer);
+    window.addEventListener("pageshow", leer);
+    return () => {
+      window.removeEventListener("hashchange", leer);
+      window.removeEventListener("pageshow", leer);
+    };
+  }, []);
+
+  const elegir = (v: "problema" | "solucion") => {
+    setVista(v);
+    const url = window.location.pathname + window.location.search + (v === "solucion" ? HASH_TRATAMIENTO : "");
+    window.history.replaceState(window.history.state, "", url);
+  };
+
   return (
     <>
       <div className="switch">
@@ -30,7 +52,7 @@ export function Indice({
               role="tab"
               aria-selected={vista === "problema"}
               aria-controls="vista-problema"
-              onClick={() => setVista("problema")}
+              onClick={() => elegir("problema")}
             >
               Por problema
             </button>
@@ -40,7 +62,7 @@ export function Indice({
               role="tab"
               aria-selected={vista === "solucion"}
               aria-controls="vista-solucion"
-              onClick={() => setVista("solucion")}
+              onClick={() => elegir("solucion")}
             >
               Por tratamiento
             </button>
